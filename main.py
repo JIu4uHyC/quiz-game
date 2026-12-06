@@ -20,13 +20,13 @@ for i in range(4):
                     font=("Arial", 15), command=lambda i=i: onAnsButtonPress(i))
     btn.pack(pady=5)
     buttons.append(btn)
-
+# функция на обновление инфы на текстовых блоках тинкера
 def updateTheScreen():
     headerLabel.config(text=f"Вопрос: {game.currentQuest+1} из {game.questNumber} | Счёт: {game.playerPoints}")
     questionLabel.config(text=game.getCurrQuestion()["text"])
     for i in range(4):
         buttons[i].config(text=game.getCurrQuestion()["options"][i])
-
+# функция , что делать при рестарте 
 def onRestart():
     game.restart()
     resultLabel.config(text="", background=window.cget("bg"))
@@ -38,9 +38,9 @@ def onRestart():
     updateTheScreen()
     exitButton.pack_forget()
     exitButton.pack(anchor="s")
-
+#сама кнопка рестарта
 restartButton = tk.Button(window, text="Начать снова?", font=("Arial", 20), command=onRestart, background="orange")
-
+#функция , что вызывается при нажатии и она уже обращается к кнопке в массиве кнопок чтобы сначала их выключиь, а потом проверить ответ черех индекс кнопкии
 def onAnsButtonPress(index):
     for btn in buttons:
         btn.config(state="disabled")
@@ -53,7 +53,7 @@ def onAnsButtonPress(index):
     resultLabel.pack(anchor="s")
 
     window.after(500, nextStep)
-
+# разбиение на 2 куска ибо я чет тупанул и не придумал как еще задержку выполнить норманльн(простите)
 def nextStep():
     game.goToNextQuest()
 
@@ -70,6 +70,7 @@ def nextStep():
         resultLabel.pack_forget()
         for btn in buttons:
             btn.config(state="normal")
+# просто выход че еще сказать
 def exitGame():
     window.destroy()
 exitButton = tk.Button(window, text="Выход.", font=("Arial", 20), background="black", fg="red", command=exitGame)
